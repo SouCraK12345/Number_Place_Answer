@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>9x9 Grid</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 16px; }
+  table { border-collapse: collapse; margin: 0 auto; }
+  td {
+    width: 36px; height: 36px;
+    border: 1px solid #ccc;
+    text-align: center; vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }
+  tr:nth-child(3n) td { border-bottom-width: 2px; }
+  td:nth-child(3n)   { border-right-width: 2px; }
+  tr:first-child td  { border-top-width: 2px; }
+  td:first-child     { border-left-width: 2px; }
+</style>
+</head>
+<body>
+
+<h1>答え</h1>
+<table id="grid"></table>
+
+<script>
+  let url = new URL(window.location.href);
+  const default_number = url.searchParams.get('number').split("");
+
+  const grid = document.getElementById('grid');
+
+  for (let r = 0; r < 9; r++) {
+    const tr = document.createElement('tr');
+    for (let c = 0; c < 9; c++) {
+      const td = document.createElement('td');
+      td.textContent = default_number[r * 9 + c];
+      tr.appendChild(td);
+    }
+    grid.appendChild(tr);
+  }
+  ser()
+</script>
+</body>
+</html>
